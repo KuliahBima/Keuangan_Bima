@@ -7,6 +7,6 @@
 // Row Level Security + login. JANGAN PERNAH isi kunci "service_role" / "secret".
 // ============================================================
 window.BIMA_CONFIG = {
-  supabaseUrl: '',   // contoh: 'https://abcdefghijkl.supabase.co'
-  supabaseKey: ''    // contoh: 'sb_publishable_xxxxx' atau 'eyJhbGciOi...'
+  supabaseUrl: 'https://trflrvkhpnevbtczvmmc.supabase.co'
+  supabaseKey: 'sb_publishable_-pcMn8g6MB_eC4kDnZ5GYg_biAXk1Mo'   
 };
