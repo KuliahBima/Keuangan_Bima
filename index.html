@@ -13,7 +13,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-64.png" type="image/png">
 <script>(function(){try{var t=localStorage.getItem('bima-theme');var dk=t==='dark'||((!t||t==='auto')&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dk?'dark':'light';}catch(e){}})();</script>
 <style>
 *{box-sizing:border-box}
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- Layout ---------- */
 .sidebar{position:fixed;inset:0 auto 0 0;width:252px;background:var(--sidebar);color:#cfdbe6;padding:22px 14px 18px;display:flex;flex-direction:column;overflow:auto;z-index:20}
 .brand{display:flex;align-items:center;gap:11px;padding:2px 8px 10px}
-.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#13b38d,#0c6e5a);display:grid;place-items:center;color:#fff;flex:none}
+.logo{width:40px;height:40px;border-radius:11px;display:block;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
 .logo .i{width:22px;height:22px;stroke-width:2.2}
 .brand b{display:block;font-size:16px;color:#fff;letter-spacing:-.2px}
 .brand small{color:#8aa2b8;font-size:12px}
@@ -344,7 +344,7 @@ dialog::backdrop{background:rgba(8,18,32,.5)}
 </head>
 <body>
 <aside class="sidebar">
-  <div class="brand"><span class="logo" id="logoIc"></span><div><b>Bima Finance</b><small>Keuangan pribadi & bisnis</small></div></div>
+  <div class="brand"><img class="logo" src="icons/icon-192.png" alt="Logo Bima Finance" width="40" height="40"><div><b>Bima Finance</b><small>Keuangan pribadi & bisnis</small></div></div>
   <nav class="side-nav" id="sideNav"></nav>
   <div class="side-foot" id="sideFoot"></div>
 </aside>
@@ -363,7 +363,7 @@ dialog::backdrop{background:rgba(8,18,32,.5)}
 <input type="file" id="restore" hidden accept=".json,application/json">
 <input type="file" id="csvImport" hidden accept=".csv,text/csv">
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="config.js"></script>
+<script>document.write('<script src="config.js?v='+Date.now()+'"><\/script>')</script>
 <script src="vendor/supabase.js"></script>
 <script>
 'use strict';
@@ -1113,7 +1113,7 @@ let toastTimer;
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
 function persist(){if(!db){toast('Tidak tersimpan. Unduh backup.');return;}const t=db.transaction('data','readwrite');t.objectStore('data').put(d,'state');t.onerror=()=>toast('Gagal menyimpan. Unduh backup.');}
 function init(){
-  applyTheme();$('logoIc').innerHTML=icon('diamond');$('sheetClose').innerHTML=icon('x');$('sheetClose').onclick=closeSheet;
+  applyTheme();$('sheetClose').innerHTML=icon('x');$('sheetClose').onclick=closeSheet;
   $('sheet').addEventListener('close',onSheetClosed);
   $('sheet').addEventListener('click',e=>{if(e.target===e.currentTarget)closeSheet();});
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(theme==='auto'){applyTheme();render();}});
